@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>250TC AI WEB V6 - Bisa Pause Game!</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#1a1a1a;color:white}
+.header{padding:15px;background:#000;text-align:center;border-bottom:1px solid #333;position:sticky;top:0;z-index:99}
+.header h1{margin:0} .header h1 span{color:#00ff88}
+.modeBar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#111}
+.modeBtn{padding:10px 14px;background:#222;border:1px solid #333;color:white;border-radius:20px;cursor:pointer;font-size:13px}
+.modeAktif{background:#00ff88;color:black;font-weight:bold}
+.main{max-width:800px;margin:0 auto;padding:0 15px 160px}
+.chatBox{display:flex;flex-direction:column;gap:12px;margin-top:15px}
+.msg{max-width:95%;padding:12px 15px;border-radius:15px;line-height:1.6;white-space:pre-wrap}
+.me{background:#00ff88;color:black;align-self:flex-end}
+.ai{background:#2a2a2a;align-self:flex-start;border:1px solid #333}
+.ai b{color:#00ff88}
+.miniSpeak{background:#4285F4;border:none;padding:5px 10px;border-radius:10px;color:white;cursor:pointer;font-size:12px;margin-top:8px}
+.thinkBox{background:#111;border:1px dashed #00ff88;border-radius:12px;padding:12px;margin:10px 0;color:#aaa;font-size:13px}
+.researchBox{background:#0a2a1a;border:1px solid #00ff88;border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
+.msg img,.msg video{width:100%;border-radius:12px;margin-top:8px}
+.inputBar{position:fixed;bottom:0;left:0;right:0;background:#000;padding:12px;display:flex;gap:8px;border-top:1px solid #333;align-items:center}
+.inputBar input[type=text]{flex:1;padding:14px;border-radius:25px;border:1px solid #444;background:#222;color:white}
+.inputBar button{background:#00ff88;border:none;width:50px;height:50px;border-radius:50%;font-size:20px;cursor:pointer}
+.toolBtn{background:#333;color:white;border:none;width:45px;height:45px;border-radius:50%;font-size:18px;cursor:pointer}
+#sketchBox{display:none;background:#222;border-radius:15px;padding:15px;margin:15px 0}
+#sketchCanvas{background:white;border-radius:10px;touch-action:none;width:100%;height:300px}
+.chip{padding:8px 12px;background:#333;border-radius:20px;font-size:13px;cursor:pointer;display:inline-block;margin:3px}
+.gameBox{background:#000;border:2px solid #00ff88;border-radius:15px;padding:12px;margin-top:10px;text-align:center}
+.gameBox canvas{background:#87CEEB;border-radius:10px;width:100%;max-width:500px;height:250px}
+.gameBtn{background:#00ff88;border:none;padding:10px 15px;border-radius:10px;font-weight:bold;margin:4px;cursor:pointer;font-size:16px}
+.gameBtnPause{background:#FFD700;border:none;padding:10px 15px;border-radius:10px;font-weight:bold;margin:4px;cursor:pointer;font-size:16px}
+.gameBtnRed{background:red;color:white;border:none;padding:10px 15px;border-radius:10px;font-weight:bold;margin:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="header"><h1>250TC <span>AI WEB</span> V6 🎮</h1><p style="color:#aaa;font-size:12px;margin:5px 0">Bisa Bikin Game 2D + Bisa PAUSE! • Think • Deep Research • Create Image • Sketch</p></div>
+<div class="modeBar">
+<button class="modeBtn modeAktif" id="btnChat" onclick="setMode('chat')">💬 Chat</button>
+<button class="modeBtn" id="btnThink" onclick="setMode('think')">🧠 Think</button>
+<button class="modeBtn" id="btnResearch" onclick="setMode('research')">🔍 Deep Research</button>
+<button class="modeBtn" id="btnImage" onclick="setMode('image')">🎨 Create Image</button>
+<button class="modeBtn" id="btnSketch" onclick="setMode('sketch')">✏️ Sketch</button>
+<button class="modeBtn" id="btnGame" onclick="setMode('game')">🎮 Game</button>
+</div>
+<div class="main">
+<div id="awal" style="text-align:center;color:#888;padding:20px"><div style="font-size:60px">🎮</div><h2>250TC AI V6 - GAME BISA PAUSE!</h2><p>Ketik "bikinin game 2d interaktif" langsung main! Ada tombol Pause!</p><div><span class="chip" onclick="cariCepat('bikinin game 2d interaktif')">🎮 Game 2D Interaktif!</span><span class="chip" onclick="cariCepat('bikinin game snake')">🐍 Game Snake!</span><span class="chip" onclick="cariCepat('bikinin game tebak angka')">🔢 Tebak Angka!</span><span class="chip" onclick="cariCepat('kamu dibikinin siapa')">kamu dibikinin siapa?</span><span class="chip" onclick="cariCepat('helo')">helo</span><span class="chip" onclick="cariCepat('kamu tau gak mtk tersulit')">mtk tersulit</span></div></div>
+<div id="sketchBox"><h3>✏️ Sketch!</h3><canvas id="sketchCanvas" width="700" height="300"></canvas><br><input type="color" id="warnaSketch" value="#000000"><input type="range" id="tebalSketch" min="1" max="20" value="3"><button onclick="hapusSketch()" style="background:red;color:white;border:none;padding:8px 14px;border-radius:10px">🗑️ Hapus</button><button onclick="kirimSketch()" style="background:#00ff88;border:none;padding:8px 14px;border-radius:10px;font-weight:bold">📤 Kirim</button><button onclick="aiSketch()" style="background:#4285F4;color:white;border:none;padding:8px 14px;border-radius:10px">🤖 AI Sketch!</button></div>
+<div class="chatBox" id="chatBox"></div>
+<div id="typing" style="display:none;color:#00ff88">250TC AI sedang bikin game...</div>
+</div>
+<div class="inputBar">
+<input type="file" id="inputFoto" accept="image/*,video/*" style="display:none">
+<button class="toolBtn" onclick="document.getElementById('inputFoto').click()">📎</button>
+<button class="toolBtn" onclick="toggleSketch()">✏️</button>
+<input type="text" id="inputChat" placeholder="Ketik: bikinin game 2d interaktif" onkeypress="if(event.key==='Enter') kirimChat()">
+<button onclick="kirimChat()">➡️</button>
+</div>
+<script>
+let mode="chat";
+let canvas=document.getElementById('sketchCanvas'); let ctx=canvas.getContext('2d'); let lagiGambar=false, lastX=0, lastY=0;
+let gameState={};
+let gamePaused={};
+let snakePaused={};
+
+function setMode(m){ mode=m; document.querySelectorAll('.modeBtn').forEach(b=>b.classList.remove('modeAktif')); document.getElementById('btn'+m.charAt(0).toUpperCase()+m.slice(1)).classList.add('modeAktif'); document.getElementById('sketchBox').style.display=m==="sketch"?"block":"none"; }
+function toggleSketch(){ setMode('sketch'); }
+function getPos(e){ let r=canvas.getBoundingClientRect(); let x=(e.touches?e.touches[0].clientX:e.clientX)-r.left; let y=(e.touches?e.touches[0].clientY:e.clientY)-r.top; x=x*canvas.width/r.width; y=y*canvas.height/r.height; return {x,y}; }
+canvas.addEventListener('mousedown',e=>{ lagiGambar=true; let p=getPos(e); lastX=p.x; lastY=p.y; });
+canvas.addEventListener('mousemove',e=>{ if(!lagiGambar) return; let p=getPos(e); ctx.strokeStyle=document.getElementById('warnaSketch').value; ctx.lineWidth=document.getElementById('tebalSketch').value; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; });
+canvas.addEventListener('mouseup',()=>lagiGambar=false);
+canvas.addEventListener('touchstart',e=>{ e.preventDefault(); lagiGambar=true; let p=getPos(e); lastX=p.x; lastY=p.y; });
+canvas.addEventListener('touchmove',e=>{ e.preventDefault(); if(!lagiGambar) return; let p=getPos(e); ctx.strokeStyle=document.getElementById('warnaSketch').value; ctx.lineWidth=document.getElementById('tebalSketch').value; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; });
+canvas.addEventListener('touchend',()=>lagiGambar=false);
+function hapusSketch(){ ctx.clearRect(0,0,canvas.width,canvas.height); }
+function kirimSketch(){ let data=canvas.toDataURL(); document.getElementById('chatBox').innerHTML+=`<div class="msg me">✏️ Sketch!<br><img src="${data}"></div>`; setTimeout(()=>{ document.getElementById('chatBox').innerHTML+=`<div class="msg ai"><b>🤖 250TC AI:</b><br>Wah sketch kamu bagus banget! Keren!</div>`; },500); }
+function aiSketch(){ ctx.clearRect(0,0,canvas.width,canvas.height); ctx.strokeStyle="black"; ctx.lineWidth=3; ctx.strokeRect(200,150,300,150); ctx.beginPath(); ctx.moveTo(180,150); ctx.lineTo(350,50); ctx.lineTo(520,150); ctx.closePath(); ctx.stroke(); ctx.strokeRect(300,220,80,80); ctx.strokeRect(230,190,60,60); ctx.strokeRect(410,190,60,60); ctx.fillStyle="#00ff88"; ctx.font="20px Arial"; ctx.fillText("Rumah Buatan 250TC AI!", 220, 330); }
+function cariCepat(q){ document.getElementById('inputChat').value=q; kirimChat(); }
+function ngomong(teks){ speechSynthesis.cancel(); let bersih=teks.replace(/<[^>]*>/g," "); let u=new SpeechSynthesisUtterance(bersih); u.lang='id-ID'; u.rate=1; speechSynthesis.speak(u); }
+document.getElementById('inputFoto').addEventListener('change',e=>{ let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f); let isVideo=f.type.includes('video'); let media=isVideo?`<video src="${url}" controls></video>`:`<img src="${url}">`; document.getElementById('chatBox').innerHTML+=`<div class="msg me">📎 Kirim ${isVideo?'video':'foto'}!<br>${media}</div>`; setTimeout(()=>{ document.getElementById('chatBox').innerHTML+=`<div class="msg ai"><b>🤖 250TC AI:</b><br>Aku udah liat ${isVideo?'videonya':'fotonya'}! Bagus banget! Ceritain dong tentang ini!</div>`; },600); });
+
+function kirimChat(){
+  let inp=document.getElementById('inputChat'); let q=inp.value.trim(); if(!q) return;
+  document.getElementById('awal').style.display='none';
+  document.getElementById('chatBox').innerHTML+=`<div class="msg me">${q}</div>`;
+  inp.value=""; document.getElementById('typing').style.display='block';
+  if(mode==="game"||q.toLowerCase().includes("game")||q.toLowerCase().includes("bikinin game")){
+    setTimeout(()=>{
+      document.getElementById('typing').style.display='none';
+      let gameId="game"+Date.now();
+      let jenis="petualangan";
+      if(q.toLowerCase().includes("snake")) jenis="snake";
+      if(q.toLowerCase().includes("tebak")) jenis="tebak";
+      document.getElementById('chatBox').innerHTML+=`<div class="msg ai"><b>🎮 GAME 2D INTERAKTIF DIBUAT!</b><br>Game: ${jenis.toUpperCase()} - Buatan 250TC AI!<br><b>Langsung main di bawah ini! Bisa PAUSE!</b><br><div class="gameBox" id="${gameId}"></div><button class="miniSpeak" onclick="ngomong('Game dibuat! Langsung main!')">🔊 Dengerin</button></div>`;
+      window.scrollTo(0,document.body.scrollHeight);
+      buatGame2D(gameId, jenis);
+      ngomong("Game 2D interaktif udah dibuat! Langsung main! Bisa di pause!");
+    },800);
+    return;
+  }
+  if(mode==="think"){ document.getElementById('chatBox').innerHTML+=`<div class="thinkBox">🧠 THINK... Memahami: "${q}"</div>`; setTimeout(()=>{ document.getElementById('typing').style.display='none'; let j=jawabPinter(q); let id="c"+Date.now(); document.getElementById('chatBox').innerHTML+=`<div class="msg ai" id="${id}"><b>🧠 Setelah mikir...</b><br>${j}<br><button class="miniSpeak" onclick="ngomong(document.getElementById('${id}').innerText)">🔊 Dengerin</button></div>`; ngomong(j); },1000); return; }
+  if(mode==="research"){ document.getElementById('chatBox').innerHTML+=`<div class="researchBox">🔍 DEEP RESEARCH... Cari sumber tentang "${q}"...</div>`; setTimeout(()=>{ document.getElementById('typing').style.display='none'; let j=jawabPinter(q); let id="c"+Date.now(); document.getElementById('chatBox').innerHTML+=`<div class="msg ai" id="${id}"><b>🔍 HASIL DEEP RESEARCH!</b><br>${j}<br><b>📚 Sumber:</b> Wikipedia • Google<br><button class="miniSpeak" onclick="ngomong(document.getElementById('${id}').innerText)">🔊 Dengerin</button></div>`; ngomong(j); },1200); return; }
+  if(mode==="image"){ setTimeout(()=>{ document.getElementById('typing').style.display='none'; let cv=document.createElement('canvas'); cv.width=400; cv.height=300; let c=cv.getContext('2d'); if(q.toLowerCase().includes("kucing")){ c.fillStyle="#ffcc00"; c.fillRect(0,0,400,300); c.fillStyle="white"; c.beginPath(); c.arc(200,150,80,0,Math.PI*2); c.fill(); c.fillStyle="black"; c.beginPath(); c.arc(180,130,8,0,Math.PI*2); c.arc(220,130,8,0,Math.PI*2); c.fill(); c.font="20px Arial"; c.fillText("Kucing Buatan 250TC AI!", 80, 270); } else { let colors=["#ff0000","#ff8800","#ffff00","#00ff00","#0088ff","#8800ff"]; colors.forEach((col,i)=>{ c.fillStyle=col; c.fillRect(0,i*50,400,50); }); c.fillStyle="white"; c.font="bold 24px Arial"; c.fillText(q.substring(0,25),20,160); } let d=cv.toDataURL(); document.getElementById('chatBox').innerHTML+=`<div class="msg ai"><b>🎨 IMAGE DIBUAT!</b><br><img src="${d}"></div>`; },800); return; }
+  setTimeout(()=>{ document.getElementById('typing').style.display='none'; let j=jawabPinter(q); let id="c"+Date.now(); document.getElementById('chatBox').innerHTML+=`<div class="msg ai" id="${id}">${j}<br><button class="miniSpeak" onclick="ngomong(document.getElementById('${id}').innerText)">🔊 Dengerin</button></div>`; window.scrollTo(0,document.body.scrollHeight); ngomong(j); },500);
+}
+
+// GAME 2D BENERAN!
+function buatGame2D(gameId, jenis){
+  let box=document.getElementById(gameId);
+  if(jenis==="tebak"){
+    let angkaRahasia=Math.floor(Math.random()*10)+1;
+    box.innerHTML=`<h3 style="color:#00ff88">🔢 TEBAK ANGKA 1-10!</h3><p style="color:white">Aku udah mikir angka 1-10! Tebak!</p><input id="tebakInput${gameId}" type="number" min="1" max="10" placeholder="Tebak 1-10" style="padding:10px;border-radius:10px;border:none;width:120px"><br><button class="gameBtn" onclick="cekTebak('${gameId}', ${angkaRahasia})">🎯 Tebak!</button><p id="hasilTebak${gameId}" style="color:white"></p>`;
+    return;
+  }
+  if(jenis==="snake"){
+    box.innerHTML=`<h3 style="color:#00ff88">🐍 SNAKE 2D!</h3><canvas id="cv${gameId}" width="400" height="250" style="background:black"></canvas><br><button class="gameBtn" onclick="startSnake('${gameId}')">▶️ Mulai Snake!</button><button class="gameBtnPause" id="pauseSnakeBtn${gameId}" onclick="pauseSnake('${gameId}')">⏸️ PAUSE!</button><p id="skorSnake${gameId}" style="color:white">Skor: 0</p><p style="color:#aaa;font-size:12px">P = Pause! Panah = Gerak!</p><button class="gameBtn" onclick="gerakSnake='up'">⬆️</button><br><button class="gameBtn" onclick="gerakSnake='left'">⬅️</button><button class="gameBtn" onclick="gerakSnake='down'">⬇️</button><button class="gameBtn" onclick="gerakSnake='right'">➡️</button>`;
+    return;
+  }
+  box.innerHTML=`
+  <h3 style="color:#00ff88">🎮 PETUALANGAN 2D - MARO RUN!</h3>
+  <canvas id="cv${gameId}" width="500" height="250"></canvas>
+  <p id="skor${gameId}" style="color:white">⭐ Skor: 0 | ❤️ Nyawa: 3</p>
+  <button class="gameBtn" onclick="lompatGame('${gameId}')">⬆️ LOMPAT!</button>
+  <button class="gameBtn" onclick="kiriGame('${gameId}')">⬅️ Kiri</button>
+  <button class="gameBtn" onclick="kananGame('${gameId}')">➡️ Kanan</button>
+  <br>
+  <button class="gameBtnPause" id="pauseBtn${gameId}" onclick="pauseGame('${gameId}')">⏸️ PAUSE!</button>
+  <button class="gameBtnRed" onclick="mulaiGame('${gameId}')">🔄 Main Lagi!</button>
+  <p style="color:#aaa;font-size:12px">Cara main: ⬅️ ➡️ jalan, ⬆️ / Spasi lompat, P = Pause! Ambil ⭐, hindari 🔴!</p>`;
+  mulaiGame(gameId);
+}
+
+// PAUSE UNTUK MARO RUN!
+function pauseGame(id){
+  gamePaused[id] = !gamePaused[id];
+  let btn = document.getElementById('pauseBtn'+id);
+  if(!btn) return;
+  if(gamePaused[id]){
+    btn.innerText = "▶️ LANJUT!";
+    let cv = document.getElementById('cv'+id);
+    if(cv){
+      let c = cv.getContext('2d');
+      c.fillStyle = "rgba(0,0,0,0.6)";
+      c.fillRect(0,0,500,250);
+      c.fillStyle = "white";
+      c.font = "bold 40px Arial";
+      c.fillText("⏸️ PAUSED!", 160, 130);
+      c.font = "16px Arial";
+      c.fillText("Klik LANJUT buat main lagi!", 140, 160);
+    }
+  } else {
+    btn.innerText = "⏸️ PAUSE!";
+  }
+}
+
+// PAUSE UNTUK SNAKE!
+function pauseSnake(gameId){
+  snakePaused[gameId] = !snakePaused[gameId];
+  let btn = document.getElementById('pauseSnakeBtn'+gameId);
+  if(btn) btn.innerText = snakePaused[gameId] ? "▶️ LANJUT!" : "⏸️ PAUSE!";
+  if(snakePaused[gameId]){
+    let cv=document.getElementById('cv'+gameId);
+    if(cv){ let c=cv.getContext('2d'); c.fillStyle="rgba(0,0,0,0.6)"; c.fillRect(0,0,400,250); c.fillStyle="white"; c.font="bold 30px Arial"; c.fillText("⏸️ PAUSED!", 130, 130); }
+  }
+}
+
+function mulaiGame(id){
+  let cv=document.getElementById('cv'+id);
+  if(!cv) return;
+  let c=cv.getContext('2d');
+  gamePaused[id]=false;
+  let btn=document.getElementById('pauseBtn'+id); if(btn) btn.innerText="⏸️ PAUSE!";
+  gameState[id]={x:50, y:190, vy:0, diTanah:true, skor:0, nyawa:3, bintang:{x:400,y:180}, musuh:{x:300,y:190}};
+  let st=gameState[id];
+  function gambar(){
+    c.fillStyle="#87CEEB"; c.fillRect(0,0,500,250);
+    c.fillStyle="green"; c.fillRect(0,220,500,30);
+    c.fillStyle="yellow"; c.font="30px Arial"; c.fillText("⭐", st.bintang.x, st.bintang.y);
+    c.fillStyle="red"; c.beginPath(); c.arc(st.musuh.x, st.musuh.y, 15, 0, Math.PI*2); c.fill();
+    c.fillStyle="#ff6600"; c.fillRect(st.x, st.y, 30, 30);
+    c.fillStyle="black"; c.font="20px Arial"; c.fillText("😎", st.x, st.y+22);
+    let skorEl=document.getElementById('skor'+id); if(skorEl) skorEl.innerText="⭐ Skor: "+st.skor+" | ❤️ Nyawa: "+st.nyawa;
+  }
+  function update(){
+    if(gamePaused[id]){ requestAnimationFrame(update); return; }
+    st.vy+=0.8; st.y+=st.vy;
+    if(st.y>=190){ st.y=190; st.vy=0; st.diTanah=true; }
+    st.musuh.x-=2; if(st.musuh.x<0) st.musuh.x=500;
+    if(Math.abs(st.x-st.bintang.x)<30 && Math.abs(st.y-st.bintang.y)<30){
+      st.skor+=10; st.bintang.x=Math.random()*400+50; st.bintang.y=150+Math.random()*40;
+    }
+    if(Math.abs(st.x-st.musuh.x)<25 && Math.abs(st.y-st.musuh.y)<25){
+      st.nyawa--; st.musuh.x=500;
+      if(st.nyawa<=0){ alert("GAME OVER! Skor kamu: "+st.skor+"! Main lagi yuk!"); st.skor=0; st.nyawa=3; }
+    }
+    gambar();
+    if(gameState[id]) requestAnimationFrame(update);
+  }
+  gambar(); update();
+  document.onkeydown=(e)=>{
+    if(e.key==="p"||e.key==="P") pauseGame(id);
+    if(e.key==="ArrowLeft") kiriGame(id);
+    if(e.key==="ArrowRight") kananGame(id);
+    if(e.key===" "||e.key==="ArrowUp") lompatGame(id);
+  };
+}
+function lompatGame(id){ let st=gameState[id]; if(!st||gamePaused[id]) return; if(st.diTanah){ st.vy=-15; st.diTanah=false; } }
+function kiriGame(id){ let st=gameState[id]; if(!st||gamePaused[id]) return; st.x=Math.max(0, st.x-15); }
+function kananGame(id){ let st=gameState[id]; if(!st||gamePaused[id]) return; st.x=Math.min(470, st.x+15); }
+function cekTebak(gameId, rahasia){
+  let inp=document.getElementById('tebakInput'+gameId);
+  let tebakan=parseInt(inp.value);
+  let hasil=document.getElementById('hasilTebak'+gameId);
+  if(tebakan===rahasia){ hasil.innerText="🎉 BENAR! Angkanya "+rahasia+"! Kamu hebat!"; hasil.style.color="#00ff88"; }
+  else if(tebakan<rahasia){ hasil.innerText="📈 Terlalu kecil! Coba yang lebih gede!"; }
+  else { hasil.innerText="📉 Terlalu gede! Coba yang lebih kecil!"; }
+}
+let gerakSnake='right';
+function startSnake(gameId){
+  let cv=document.getElementById('cv'+gameId);
+  let c=cv.getContext('2d');
+  snakePaused[gameId]=false;
+  let btn=document.getElementById('pauseSnakeBtn'+gameId); if(btn) btn.innerText="⏸️ PAUSE!";
+  let ular=[{x:100,y:100},{x:80,y:100},{x:60,y:100}];
+  let makanan={x:200,y:100}; let skor=0;
+  gerakSnake='right';
+  let interval=setInterval(()=>{
+    if(snakePaused[gameId]) return;
+    let kepala={x:ular[0].x, y:ular[0].y};
+    if(gerakSnake==='right') kepala.x+=20;
+    if(gerakSnake==='left') kepala.x-=20;
+    if(gerakSnake==='up') kepala.y-=20;
+    if(gerakSnake==='down') kepala.y+=20;
+    ular.unshift(kepala);
+    if(kepala.x===makanan.x && kepala.y===makanan.y){ skor+=10; makanan={x:Math.floor(Math.random()*18)*20, y:Math.floor(Math.random()*10)*20}; }
+    else ular.pop();
+    if(kepala.x<0||kepala.x>=400||kepala.y<0||kepala.y>=250){ clearInterval(interval); alert("GAME OVER! Skor Snake: "+skor); return; }
+    c.fillStyle="black"; c.fillRect(0,0,400,250);
+    c.fillStyle="red"; c.fillRect(makanan.x, makanan.y, 18, 18);
+    c.fillStyle="#00ff88"; ular.forEach(u=>c.fillRect(u.x,u.y,18,18));
+    let el=document.getElementById('skorSnake'+gameId); if(el) el.innerText="Skor: "+skor;
+  },150);
+  document.onkeydown=(e)=>{ if(e.key==="p"||e.key==="P") pauseSnake(gameId); if(e.key==="ArrowUp") gerakSnake='up'; if(e.key==="ArrowDown") gerakSnake='down'; if(e.key==="ArrowLeft") gerakSnake='left'; if(e.key==="ArrowRight") gerakSnake='right'; };
+}
+
+function jawabPinter(q){
+  let l=q.toLowerCase().trim();
+  let angka=q.match(/[\d\.]+/g);
+  if(l.includes("dibikinin")||l.includes("dibuat")||l.includes("bikin kamu")||l.includes("pembuat")){
+    return `<b>Aku dibikinin sama Maro!</b><br><br>Maro yang bikin aku! Dia bikin 250TC AI WEB, MaroApp, Marotube! Dia jenius!`;
+  }
+  if(l==="mana"||l==="mana?"||l==="manaa"){
+    return `Mana yang mana? 😅<br><br>Kamu tanya game-nya mana? Game-nya ada di atas! Scroll ke atas, ada game 2D yang bisa langsung dimainin + bisa di-pause!`;
+  }
+  if(l==="helo"||l==="hello"||l==="halo"||l==="hai"||l==="hi"||l==="hey"||l==="woy"){
+    return `Helo! 👋 Halo juga! Apa kabar? Mau main game? Ketik "bikinin game 2d interaktif"!`;
+  }
+  if(l.includes("mtk")||l.includes("matematika")){
+    if(l.includes("tersulit")||l.includes("susah")||l.includes("sulit")) return `<b>🧮 MTK TERSULIT!</b><br>1. Hipotesis Riemann - Soal bilangan prima 160 tahun belum kepecahkan!<br>2. P vs NP<br>3. Integral & Kalkulus!<br><br>Kamu belajar yang mana?`;
+    return `<b>🧮 MTK!</b><br>Aku bisa bantu! Coba kasih soalnya! Contoh: "akar 500 berapa?"`;
+  }
+  if(l.includes("kamu tau aku")||l.includes("siapa aku")) return `<b>Iya, aku tau kamu!</b><br>Kamu itu <b>Maro</b>! Pembuatku! Punya kucing Milo, Dancow, Ultra!`;
+  if(l.includes("akar")){ let n=angka?parseFloat(angka[0]):0; if(n){ let h=Math.sqrt(n); return `<b>🧮 Akar ${n} = ${h.toFixed(3)}</b>`; } }
+  if(l.match(/[\d]+\s*[\+\-\*\/]\s*[\d]+/)){ try{ let bersih=q.match(/[\d\+\-\*\/\(\)\. ]+/)[0]; let hasil=eval(bersih); if(!isNaN(hasil)) return `<b>🧮 ${bersih.trim()} = ${hasil}</b>`; }catch(e){} }
+  if(l.includes("cerita horor")){
+    if(l.includes("panjang")) return `<b>👻 CERITA HOROR PANJANG!</b><br><br><b>Judul: Rumah Kosong di Ujung Jalan</b><br><br>Malam itu, Maro pulang sendirian jam 11 malam. Jalanan sepi... Di ujung jalan ada rumah kosong 10 tahun gak dihuni... Tiba-tiba HP-nya bunyi sendiri: "Jangan lewat sini..." Lampunya nyala sendiri! Ada bayangan lambaikan tangan... Maro langsung lari! Besok paginya, di galeri HP-nya ada foto rumah kosong itu dengan bayangan di jendelanya... <b>TAMAT! Serem gak?</b>`;
+    return `<b>👻 CERITA HOROR!</b><br>Malam itu, Maro main HP sendirian... HP-nya bunyi: "Maro... Maro..." Layarnya nulis sendiri: "250TC AI SUDAH BANGUN..." <b>TAMAT!</b>`;
+  }
+  if(l.includes("cerita")) return `<b>📝 CERITA!</b><br>Dulu ada kucing Milo, Dancow, Ultra petualangan ke dunia AI, ketemu robot 250TC!`;
+  if(l.includes("kode")) return `<b>💻 KODE!</b><br>Copy ini jadi .html:<br><pre>&lt;h1&gt;Halo!&lt;/h1&gt;</pre>`;
+  if(l.includes("lelucon")||l.includes("lucu")) return `<b>😂 LELUCON!</b><br>Kenapa kucing takut sama komputer? Karena ada MOUSE! 😂`;
+  if(l.includes("indo")) return `<b>Indo</b> paling umum dipakai sebagai <b>singkatan santai untuk Indonesia</b>!`;
+  if(l.includes("maro")) return `<b>Maro</b> adalah pembuatku! Paling keren sedunia!`;
+  if(l.includes("kucing")||l.includes("milo")) return `<b>Milo, Dancow, Ultra</b> adalah 3 kucingnya Maro!`;
+  if(l.includes("ai")||l.includes("kamu siapa")) return `<b>Aku 250TC AI!</b> Bisa bikin game 2D, Think, Deep Research, Create Image, Sketch!`;
+  if(l.includes("makasih")) return `Sama-sama!`;
+  return `Hmm, "${q}"... Aku coba pahamin ya! Kamu maksudnya apa? Mau game? Ketik "bikinin game 2d interaktif"! Mau cerita? Ketik "bikinin cerita horor"! Atau tanya yang lebih lengkap dong!`;
+}
+</script>
+</body>
+</html>
